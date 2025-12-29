@@ -1,0 +1,42 @@
+# Python
+#
+# Python bytecode files
+*.pyc
+__pycache__/
+
+# Distribution / packaging
+.Python
+build/
+dist/
+wheels/
+*.egg-info/
+*.egg
+
+# Virtual environment
+venv/
+env/
+.venv/
+# Windows specific
+Scripts/
+# macOS specific
+bin/
+# Linux specific
+lib/
+include/
+
+# IDEs and editors
+# VS Code
+.vscode/
+# PyCharm
+.idea/
+
+# Miscellaneous
+*.log
+*.sqlite3
+.coverage
+htmlcov/
+.tox/
+
+# Specific directories to ignore
+# Example: uncomment to ignore data directory
+# data/

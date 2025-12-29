@@ -1,0 +1,10 @@
+services:
+  mcp:
+    container_name: py-fastmcp-dev
+    build:
+      context: ../
+      dockerfile: ./.devcontainer/Dockerfile
+    volumes:
+      - ../:/app
+    env_file:
+      - ../.env
