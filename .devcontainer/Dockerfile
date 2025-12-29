@@ -7,7 +7,7 @@ ENV PYTHONUNBUFFERED=1 \
   UV_NO_DEV=1
 
 # Expose the venv to non-root user and make it the default python environment
-ENV VIRTUAL_ENV=/opt/venv
+ENV VIRTUAL_ENV=/app/.venv
 # Ensure system directories are present on PATH so core utilities (sleep, sh, etc.) are available.
 ENV PATH="${VIRTUAL_ENV}/bin:${PATH}"
 
@@ -19,19 +19,17 @@ RUN apt-get update && apt-get install --no-install-recommends -y \
     ca-certificates \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
-COPY . /app
+
 WORKDIR /app
 
 RUN pip install uv
-# RUN --mount=type=cache,target=/root/.cache/uv \
-#   --mount=type=bind,source=uv.lock,target=uv.lock \
-#   --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
-#   uv sync --frozen --no-install-project ;
+COPY pyproject.toml uv.lock* ./
 
-
-RUN --mount=type=cache,target=/root/.cache/uv
-  # uv sync --frozen ;
-
+COPY . /app
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv lock && \
+    uv sync --no-install-project --no-dev
+  
 # Create non-root user and ensure ownership of persistent folders. Also make the venv accessible.
 RUN useradd --create-home --shell /bin/bash appuser \
     && mkdir -p /commandhistory \

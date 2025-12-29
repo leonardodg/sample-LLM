@@ -1,6 +1,6 @@
 services:
-  mcp:
-    container_name: py-fastmcp-dev
+  llm:
+    container_name: py-llm-dev
     build:
       context: ../
       dockerfile: ./.devcontainer/Dockerfile

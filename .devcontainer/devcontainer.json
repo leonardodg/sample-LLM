@@ -1,10 +1,10 @@
 // See https://containers.dev/implementors/json_reference/ for configuration reference
 {
-	"name": "Example simple FastMCP in Python 3 -  By LeoDG",
+	"name": "Sample development LLM with Python -  By LeoDG",
 	"dockerComposeFile": "docker-compose.yml",
-	"service": "mcp",
+	"service": "llm",
 	"runServices": [
-		"mcp"
+		"llm"
 	],
 	"workspaceFolder": "/app",
 	"remoteUser": "appuser",
@@ -50,7 +50,7 @@
 	// Ensure the virtualenv created at /opt/venv is available in the container PATH
 	"containerEnv": {
 		"VIRTUAL_ENV": "/app/.venv"
-	},
+	},	
 
 	// Configure tool-specific properties.
 	"customizations": {

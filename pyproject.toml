@@ -1,7 +1,15 @@
 [project]
-name = "app"
+name = "sample-llm"
 version = "0.1.0"
-description = "Add your description here"
+description = "Sample development LLM with Python"
+license =  { text = "MIT" }
+authors = [{ name = "Leodg", email = "callme@leodg.dev" }]
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "matplotlib>=3.10.8",
+    "pandas>=2.3.3",
+    "pyarrow>=22.0.0",
+    "torch>=2.9.1",
+    "torchvision>=0.24.1",
+]
