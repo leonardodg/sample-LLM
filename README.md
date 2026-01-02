@@ -1,0 +1,1 @@
+# Simple AI write text  - recurring network
