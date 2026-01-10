@@ -1,8 +1,5 @@
-from calendar import c
-from itertools import tee
 import json
 from pathlib import Path
-from pyclbr import Class
 
 # 3 tokens for special purposes are reserved.
 # Beginning of Sequence Token
@@ -12,6 +9,7 @@ PAD_TOKEN = 0
 BOS_TOKEN = 1
 EOS_TOKEN = 2
 
+"""Tokenizer class for converting text to tokens and vice versa."""
 class Tokenizer:
     def __init__(
             self,
