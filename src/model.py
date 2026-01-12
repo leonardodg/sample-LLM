@@ -33,7 +33,7 @@ class Model(nn.Module):
     """
     def forward(self, tokens: torch.Tensor, h=None, c=None) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         # shape: B - batch size, L - sequence length
-        B, L, = tokens.shape
+        B, L = tokens.shape
         x = self.embedding(tokens)
         if h is None and c is None:
             h = torch.zeros((self.n_layers, B, self.hidden_dim), device=x.device) # type: ignore
